@@ -39,12 +39,11 @@ describe('R8 - Todo functionality', () => {
     cy.get('#url')
       .type('dQw4w9WgXcQ')
 
-    cy.get('input[type=submit]')
+    cy.get('input[value="Create new Task"]')
       .click()
 
     // 4. öppna task detail (popup)
-    cy.get('.container-element')
-      .first()
+    cy.contains('Test task')
       .click()
   })
 
@@ -62,8 +61,8 @@ describe('R8 - Todo functionality', () => {
 
   it('R8UC1 - add todo with empty description', () => {
 
-    cy.get('input[type=submit]')
-        .should('be.disabled')
+    cy.get('input[value="Add"]')
+      .should('be.disabled')
   })
 
   it('R8UC1 - add todo with valid description', () => {
@@ -74,19 +73,22 @@ describe('R8 - Todo functionality', () => {
     .type('Test test')
 
     // 2. klicka Add
-    cy.get('input[type=submit]')
+    cy.get('input[value="Add"]')
     .click()
 
     // 3. kontrollera
     cy.get('.todo-item')
     .should('contain.text', 'Test test')
   })
-it('R8UC2 - toggle todo active → done', () => {
+
+  it('R8UC2 - toggle todo active → done', () => {
 
     cy.get('.checker')
+    .first()
     .click()
 
     cy.get('.checker')
+    .first()
     .should('have.class', 'checked')
   })
 
@@ -94,12 +96,26 @@ it('R8UC2 - toggle todo active → done', () => {
 
     // from active to done
     cy.get('.checker')
+    .first()
     .click()
 
     // from done to active
     cy.get('.checker')
+    .first()
     .click()
 
     cy.get('.checker')
+    .first()
     .should('have.class', 'unchecked')
   })
+
+  it('R8UC3 - delete todo', () => {
+
+    cy.get('.remover')
+    .first()
+    .click()
+
+    cy.get('.todo-list')
+    .should('not.contain.text', 'Watch video')
+  })
+})
