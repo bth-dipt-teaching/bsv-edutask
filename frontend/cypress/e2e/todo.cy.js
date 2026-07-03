@@ -81,3 +81,25 @@ describe('R8 - Todo functionality', () => {
     cy.get('.todo-item')
     .should('contain.text', 'Test test')
   })
+it('R8UC2 - toggle todo active → done', () => {
+
+    cy.get('.checker')
+    .click()
+
+    cy.get('.checker')
+    .should('have.class', 'checked')
+  })
+
+  it('R8UC2 - toggle todo done → active', () => {
+
+    // from active to done
+    cy.get('.checker')
+    .click()
+
+    // from done to active
+    cy.get('.checker')
+    .click()
+
+    cy.get('.checker')
+    .should('have.class', 'unchecked')
+  })
