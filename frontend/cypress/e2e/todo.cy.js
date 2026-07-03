@@ -1,11 +1,11 @@
-describe('Todo functionality', () => {
+describe('R8 - Todo functionality', () => {
 
   let uid
   let name
   let email
 
   before(function () {
-    // create a fabricated user from a fixture
+    // skapa testuser via backend
     cy.fixture('user.json')
       .then((user) => {
         cy.request({
@@ -22,20 +22,62 @@ describe('Todo functionality', () => {
   })
 
   beforeEach(function () {
-    // enter the main main page
+    // 1. starta app
     cy.visit('http://localhost:3000')
 
-    // login
-    // prepare test state
+    // 2. login
+    cy.contains('div', 'Email Address')
+      .find('input[type=text]')
+      .type(email)
+
+    cy.get('form').submit()
+
+    // 3. skapa task
+    cy.get('#title')
+      .type('Test task')
+
+    cy.get('#url')
+      .type('dQw4w9WgXcQ')
+
+    cy.get('input[type=submit]')
+      .click()
+
+    // 4. öppna task detail (popup)
+    cy.get('.container-element')
+      .first()
+      .click()
   })
 
   after(function () {
-    // clean up by deleting the user from the database
+    // cleanup user
     cy.request({
       method: 'DELETE',
       url: `http://localhost:5000/users/${uid}`
-    }).then((response) => {
-      cy.log(response.body)
     })
   })
-})
+
+  // =========================
+  // TEST CASES (R8)
+  // =========================
+
+  it('R8UC1 - add todo with empty description', () => {
+
+    cy.get('input[type=submit]')
+        .should('be.disabled')
+  })
+
+  it('R8UC1 - add todo with valid description', () => {
+
+    // 1. skriv todo
+    cy.get('input[type=text]')
+    .last()
+    .type('Test test')
+
+    // 2. klicka Add
+    cy.get('input[type=submit]')
+    .click()
+
+    // 3. kontrollera
+    cy.get('.todo-item')
+    .should('contain.text', 'Test test')
+  })
