@@ -20,7 +20,7 @@ jobs:
 
       # backend
       - name: Install backend
-        run: cd backend && pip install -r requirements.txt
+        run: cd backend && pip install -r requirements.pip
       
       - name: Start backend
         run: cd backend && python main.py &
