@@ -23,7 +23,7 @@ jobs:
         run: cd backend && pip install -r requirements.pip
       
       - name: Start backend
-        run: cd backend && python main.py &
+        run: cd backend && python main.py
 
       # wait for servers
       - name: Wait for frontend
