@@ -1,4 +1,4 @@
-name: Backend Tests
+name: Frontend Tests
 
 on:
   push:
@@ -11,10 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 18
+      - name: Install dependencies
+        run: cd frontend && npm install
 
-      - run: cd frontend && npm install
-      - run: cd frontend && npm test
+      - name: Run Cypress tests
+        run: cd frontend && npx cypress run
