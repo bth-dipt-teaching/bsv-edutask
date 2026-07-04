@@ -19,8 +19,11 @@ jobs:
         run: cd frontend && npm start &
 
       # backend
+      - name: Install backend
+        run: cd backend && pip install -r requirements.txt
+      
       - name: Start backend
-        run: cd backend && python app.py &
+        run: cd backend && python main.py &
 
       # wait for servers
       - name: Wait for frontend
