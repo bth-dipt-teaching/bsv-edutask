@@ -11,14 +11,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install dependencies
+      # frontend
+      - name: Install frontend
         run: cd frontend && npm install
 
-      - name: Start frontend server
+      - name: Start frontend
         run: cd frontend && npm start &
 
-      - name: Wait for server
+      # backend
+      - name: Start backend
+        run: cd backend && python app.py &
+
+      # wait for servers
+      - name: Wait for frontend
         run: npx wait-on http://localhost:3000
 
-      - name: Run Cypress tests
+      - name: Wait for backend
+        run: npx wait-on http://localhost:5001
+
+      # tests
+      - name: Run Cypress
         run: cd frontend && npx cypress run
