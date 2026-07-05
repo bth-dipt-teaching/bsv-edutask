@@ -1,0 +1,31 @@
+name: CI Pipeline
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend-tests:
+    name: Run Backend Unit Tests
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - name: Checkout GitHub code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.pip
+
+      - name: Run backend unit tests
+        run: |
+          python -m pytest test/demo/test_get_user_by_email.py -v
